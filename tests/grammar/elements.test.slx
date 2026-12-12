@@ -1,0 +1,140 @@
+// SYNTAX TEST "source.slate" "elements (slx): tags, attributes, holes, children, and `<` that is not a tag"
+
+// slate/docs/reference/elements.md
+import { createElement, Fragment, mount, useState } from lath
+
+Counter({ start = 0 }) =
+// <------- entity.name.function.slate
+    val [count, setCount] = useState(start)
+
+    <div class="counter">
+//  ^ punctuation.definition.tag.begin.slate
+//   ^^^ entity.name.tag.slate
+//       ^^^^^ entity.other.attribute-name.slate
+//            ^ keyword.operator.assignment.slate
+//             ^^^^^^^^^ string.quoted.double.slate
+//                      ^ punctuation.definition.tag.end.slate
+        <p>{count}</p>
+//      ^ meta.tag.slate meta.jsx.children.slate meta.tag.slate punctuation.definition.tag.begin.slate
+//         ^ punctuation.section.embedded.begin.slate
+//          ^^^^^ meta.embedded.expression.slate variable.other.readwrite.slate
+//               ^ punctuation.section.embedded.end.slate
+//                ^^ punctuation.definition.tag.begin.slate
+//                  ^ entity.name.tag.slate
+        <button onClick={() -> setCount(count + 1)}>+1</button>
+//              ^^^^^^^ entity.other.attribute-name.slate
+//                          ^^ storage.type.function.arrow.slate
+//                             ^^^^^^^^ entity.name.function.call.slate
+//                                                  ^^ meta.jsx.children.slate
+    </div>
+//  ^^ punctuation.definition.tag.begin.slate
+//    ^^^ entity.name.tag.slate
+//       ^ punctuation.definition.tag.end.slate
+
+mount(<Counter/>, domHost("#app"))
+//    ^ punctuation.definition.tag.begin.slate
+//     ^^^^^^^ support.class.component.slate
+//            ^^ punctuation.definition.tag.end.slate
+//              ^ punctuation.separator.comma.slate
+//                ^^^^^^^ entity.name.function.call.slate
+
+// slate/examples/elements.slx
+print(<p>hello {who}!</p>)
+//       ^^^^^^ meta.jsx.children.slate
+//                  ^ meta.jsx.children.slate
+//                       ^ meta.brace.round.slate
+print(<input type="text" data-id="name" disabled/>)
+//           ^^^^ entity.other.attribute-name.slate
+//                       ^^^^^^^ entity.other.attribute-name.slate
+//                                      ^^^^^^^^ entity.other.attribute-name.slate
+//                                              ^^ punctuation.definition.tag.end.slate
+Card(props) = <div class="card"><h2>{props.title}</h2>{props.children}</div>
+// <---- entity.name.function.slate
+//            ^ punctuation.definition.tag.begin.slate
+//                              ^ punctuation.definition.tag.begin.slate
+//                                         ^^^^^ variable.other.property.slate
+print(<span {...theme} lang="fr">bonjour</span>)
+//          ^ punctuation.section.embedded.begin.slate
+//           ^^^ keyword.operator.spread.slate
+//                     ^^^^ entity.other.attribute-name.slate
+print(
+    <ul class="list">
+        <li>one</li>
+//          ^^^ meta.jsx.children.slate
+        <li>two</li>
+    </ul>)
+//       ^ meta.brace.round.slate
+val rows = ["a", "b"].map(r -> <li>{r}</li>)
+//                             ^ punctuation.definition.tag.begin.slate
+//                              ^^ entity.name.tag.slate
+print(<><h3>rows</h3>{rows}</>)
+//    ^ punctuation.definition.tag.begin.slate
+//     ^ punctuation.definition.tag.end.slate
+//                         ^^ punctuation.definition.tag.begin.slate
+//                           ^ punctuation.definition.tag.end.slate
+
+// mortar/parts/avatar.slx -- an element after `if` / `else` on a line of its own
+val out = if file == null
+    <span class={cls} aria-hidden="true">{initial(who)}</span>
+//              ^ punctuation.section.embedded.begin.slate
+//                    ^^^^^^^^^^^ entity.other.attribute-name.slate
+else
+    <img class={cls} src={file} alt={who} loading="lazy"/>
+//                                                      ^^ punctuation.definition.tag.end.slate
+
+// lath/tests/keys.slx, lath/tests-dom/appsheet.slx -- elements inside holes
+    <div>{if which == "b" then <Held start={1}/> else <i>gone</i>}</div>
+//                             ^ punctuation.definition.tag.begin.slate
+//                              ^^^^ support.class.component.slate
+//                                                    ^ punctuation.definition.tag.begin.slate
+//                                                     ^ entity.name.tag.slate
+//                                                       ^^^^ meta.jsx.children.slate
+            {more && <p id="app-extra">extra</p>}
+//                   ^ punctuation.definition.tag.begin.slate
+
+// mortar/examples/page.slx -- attributes across lines, an element as an attribute's value
+    val out = <Theme>
+        <Page brand="the board" search={search} nav={nav}
+//       ^^^^ support.class.component.slate
+              footer={<p>slate, end to end.</p>}>
+//            ^^^^^^ entity.other.attribute-name.slate
+//                    ^ punctuation.definition.tag.begin.slate
+//                       ^^^^^^^^^^^^^^^^^^ meta.jsx.children.slate
+//                                              ^ punctuation.definition.tag.end.slate
+            <SortControls options={["newest", { value: "busiest", label: "most replies" }]}
+//                                              ^^^^^ variable.other.property.key.slate
+                          sort="newest" href={sorted}/>
+//                                                   ^^ punctuation.definition.tag.end.slate
+            <Field name="title" label="Title" required placeholder="What is this about?"/>
+//                                            ^^^^^^^^ entity.other.attribute-name.slate
+        </Page>
+//        ^^^^ support.class.component.slate
+    </Theme>
+
+    out
+//  ^^^ variable.other.readwrite.slate
+
+// lath/tests/context.slx -- a dotted component name
+    <Theme.Provider value={theme}><ul><Themed/></ul></Theme.Provider>
+//   ^^^^^^^^^^^^^^ support.class.component.slate
+//                                                    ^^^^^^^^^^^^^^ support.class.component.slate
+
+// an s-string as an attribute value, and text that is not slate
+    <a href=s"/t/${id}" title="a // b">it's 'quoted' // not a comment</a>
+//          ^ storage.type.string.slate
+//                 ^^ variable.other.readwrite.slate
+//                            ^^^^^^^^ string.quoted.double.slate
+//                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ meta.jsx.children.slate
+//                                                                   ^^ punctuation.definition.tag.begin.slate
+
+// lath/tests-dom/reorder.slx -- `<` after an operand, or in `..<`, is not a tag
+    for i in 0..<rows
+//            ^^^ keyword.operator.range.slate
+//               ^^^^ variable.other.readwrite.slate
+        if i<n && n <limit
+//          ^ keyword.operator.comparison.slate
+//                  ^ keyword.operator.comparison.slate
+//                   ^^^^^ variable.other.readwrite.slate
+        val shifted = (1 << 3) <= x
+//                       ^^ keyword.operator.bitwise.slate
+//                             ^^ keyword.operator.comparison.slate

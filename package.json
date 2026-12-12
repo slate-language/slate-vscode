@@ -1,0 +1,129 @@
+{
+  "name": "slate-vscode",
+  "displayName": "Slate",
+  "description": "Syntax highlighting, snippets and run/test commands for the slate language (.sl and .slx)",
+  "publisher": "slate-language",
+  "version": "0.1.0",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/slate-language/slate-vscode"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "slate",
+    "slx",
+    "sl"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "slate",
+        "aliases": [
+          "Slate",
+          "slate"
+        ],
+        "extensions": [
+          ".sl",
+          ".slx"
+        ],
+        "firstLine": "^#!.*\\bslate\\b",
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "slate",
+        "scopeName": "source.slate",
+        "path": "./syntaxes/slate.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "slate",
+        "path": "./snippets/slate.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "slate.runFile",
+        "title": "Run File",
+        "category": "Slate",
+        "icon": "$(play)"
+      },
+      {
+        "command": "slate.runTests",
+        "title": "Run Tests",
+        "category": "Slate",
+        "icon": "$(beaker)"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "slate.runFile",
+          "when": "editorLangId == slate",
+          "group": "navigation@1"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "slate.runFile",
+          "when": "resourceLangId == slate",
+          "group": "slate@1"
+        },
+        {
+          "command": "slate.runTests",
+          "when": "explorerResourceIsFolder || resourceLangId == slate",
+          "group": "slate@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "slate.runFile",
+          "when": "editorLangId == slate"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Slate",
+      "properties": {
+        "slate.path": {
+          "type": "string",
+          "default": "slate",
+          "markdownDescription": "The `slate` executable the run and test commands start. A bare name is looked up on `PATH`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "build:grammar": "node scripts/build-grammar.mjs",
+    "test": "npm run build:grammar && npm run test:grammar && npm run test:indent && npm run test:leaks",
+    "test:indent": "node tests/indent.test.mjs",
+    "test:grammar": "vscode-tmgrammar-test \"tests/grammar/*.test.sl\" \"tests/grammar/*.test.slx\"",
+    "test:leaks": "node scripts/leak-check.mjs",
+    "screenshot": "node scripts/screenshot.mjs",
+    "vscode:prepublish": "npm run build:grammar && npm run compile",
+    "package": "vsce package --out slate-vscode-0.1.0.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "~1.95.0",
+    "@vscode/vsce": "^3.2.0",
+    "shiki": "^3.0.0",
+    "typescript": "^5.6.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.1.0",
+    "vscode-tmgrammar-test": "^0.1.3"
+  }
+}

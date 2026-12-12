@@ -1,0 +1,156 @@
+{
+  "Function": {
+    "prefix": "def",
+    "description": "A definition whose body is an indented block",
+    "body": ["${1:name}(${2:params})", "\t${0:body}"]
+  },
+  "One-line function": {
+    "prefix": "defe",
+    "description": "A definition whose body is one expression",
+    "body": ["${1:name}(${2:params}) = ${0:expression}"]
+  },
+  "Typed function": {
+    "prefix": "deft",
+    "description": "A definition with annotated parameters and a result type",
+    "body": ["${1:name}(${2:x}: ${3:integer}) -> ${4:integer}", "\t${0:body}"]
+  },
+  "Clauses": {
+    "prefix": "clauses",
+    "description": "A function defined by clauses, with a guard",
+    "body": [
+      "${1:name}(${2:0}) = ${3:result}",
+      "${1:name}(${4:n}) | ${5:n < 0} = ${6:result}",
+      "${1:name}(${7:n}) = ${0:result}"
+    ]
+  },
+  "Lambda": {
+    "prefix": "fn",
+    "description": "A lambda",
+    "body": ["(${1:x}) -> ${0:body}"]
+  },
+  "Class": {
+    "prefix": "class",
+    "description": "A class with a field and a method",
+    "body": ["class ${1:Name}", "\tvar ${2:field}", "", "\t${3:method}(self) = ${0:self.$2}"]
+  },
+  "Class from": {
+    "prefix": "classfrom",
+    "description": "A class extending another",
+    "body": ["class ${1:Name} from ${2:Base}", "\t${0}"]
+  },
+  "Constructor": {
+    "prefix": "new",
+    "description": "A class's own new",
+    "body": ["new(var ${1:field})", "\t${0}"]
+  },
+  "Property": {
+    "prefix": "get",
+    "description": "A computed property",
+    "body": ["get ${1:name}(self) = ${0:value}"]
+  },
+  "Data type": {
+    "prefix": "data",
+    "description": "A data type with variants",
+    "body": ["data ${1:Shape}", "\t${2:Circle}(${3:r})", "\t${4:Rect}(${5:w}, ${6:h})", "\t${0:Empty}"]
+  },
+  "Type": {
+    "prefix": "type",
+    "description": "A named type",
+    "body": ["type ${1:Name} = { ${2:x}: ${3:number} }"]
+  },
+  "Test": {
+    "prefix": "test",
+    "description": "A @test function, run by `slate test`",
+    "body": ["@test", "${1:what_it_does}() =", "\tassertEq(${2:actual}, ${0:expected})"]
+  },
+  "Async test": {
+    "prefix": "testa",
+    "description": "An async @test function",
+    "body": ["@test", "async ${1:what_it_does}() =", "\tval ${2:r} = await ${3:call()}", "", "\t${0:assert($2.ok)}"]
+  },
+  "If": {
+    "prefix": "if",
+    "description": "if",
+    "body": ["if ${1:condition}", "\t${0}"]
+  },
+  "If else": {
+    "prefix": "ife",
+    "description": "if / else",
+    "body": ["if ${1:condition}", "\t${2}", "else", "\t${0}"]
+  },
+  "If elif else": {
+    "prefix": "ifel",
+    "description": "if / elif / else",
+    "body": ["if ${1:condition}", "\t${2}", "elif ${3:condition}", "\t${4}", "else", "\t${0}"]
+  },
+  "If then else": {
+    "prefix": "ift",
+    "description": "A one-line if expression",
+    "body": ["if ${1:condition} then ${2:yes} else ${0:no}"]
+  },
+  "Match": {
+    "prefix": "match",
+    "description": "match with arms",
+    "body": ["${1:value} match", "\t${2:pattern} -> ${3:result}", "\t_ -> ${0:otherwise}"]
+  },
+  "For": {
+    "prefix": "for",
+    "description": "for each element",
+    "body": ["for ${1:x} in ${2:xs}", "\t${0}"]
+  },
+  "For range": {
+    "prefix": "fori",
+    "description": "for over a range",
+    "body": ["for ${1:i} in ${2:0}..<${3:n}", "\t${0}"]
+  },
+  "For await": {
+    "prefix": "fora",
+    "description": "for await over a source",
+    "body": ["for await ${1:x} in ${2:source}", "\t${0}"]
+  },
+  "While": {
+    "prefix": "while",
+    "description": "while",
+    "body": ["while ${1:condition}", "\t${0}"]
+  },
+  "Loop": {
+    "prefix": "loop",
+    "description": "An unconditional loop",
+    "body": ["loop", "\t${1}", "\tif ${2:done} then break"]
+  },
+  "Try catch": {
+    "prefix": "try",
+    "description": "try / catch",
+    "body": ["try", "\t${1}", "catch ${2:e}", "\t${0:print(e.message)}"]
+  },
+  "Using": {
+    "prefix": "using",
+    "description": "A binding released when the block is left",
+    "body": ["using ${1:name} = ${0:value}"]
+  },
+  "Import": {
+    "prefix": "import",
+    "description": "Import names from a file",
+    "body": ["import { ${2:name} } from \"${1:./file.sl}\""]
+  },
+  "Import from slate": {
+    "prefix": "imports",
+    "description": "Import names from one of slate's own modules",
+    "body": ["import { ${2:name} } from slate:${1|process,fs,http,net,time,crypto,regex,url,actor|}"]
+  },
+  "Import all": {
+    "prefix": "importall",
+    "description": "Import a whole module under one name",
+    "body": ["import * as ${2:m} from \"${1:./file.sl}\""]
+  },
+  "Element": {
+    "prefix": "el",
+    "description": "An element with children",
+    "body": ["<${1:div}${2: class=\"${3}\"}>", "\t${0}", "</${1}>"]
+  },
+  "Component": {
+    "prefix": "component",
+    "description": "A component: a function answering an element",
+    "body": ["${1:Name}({ ${2:children} }) =", "\t<${3:div}>{${2}}</${3}>"]
+  }
+}

@@ -1,0 +1,33 @@
+// Excerpts from slate/docs/reference/elements.md, mortar/parts/avatar.slx and mortar/examples/page.slx.
+
+import { createElement, Fragment, mount, useState } from lath
+import { domHost } from lath/dom
+import sheet from "./avatar.css"
+
+Counter({ start = 0 }) =
+    val [count, setCount] = useState(start)
+
+    <div class="counter">
+        <p>Count: {count}</p>
+        <button onClick={() -> setCount(count + 1)}>+1</button>
+    </div>
+
+export avatar({ name = "?", src = null, size = "small", class: extra = "" }) =
+    val cls = classes("Avatar", "m-avatar " + size, extra)
+
+    if src == null
+        <span class={cls} aria-hidden="true">{initial(name)}</span>
+    else
+        <img class={cls} src={src} alt={name} loading="lazy"/>
+
+Board({ threads, sorted }) =
+    <Theme.Provider value="dark">
+        <Page brand="the board" footer={<p>slate, end to end.</p>}>
+            <SortControls options={["newest", { value: "busiest", label: "most replies" }]}
+                          sort="newest" href={sorted}/>
+            <CardList>{threads.map(t -> <Card {...t} href={s"/t/${t.id}"}/>)}</CardList>
+            {threads.length == 0 && <><h3>nothing yet</h3><i>be the first</i></>}
+        </Page>
+    </Theme.Provider>
+
+mount(<Counter start={1}/>, domHost("#app"))
