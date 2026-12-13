@@ -3,7 +3,7 @@
   "displayName": "Slate Language",
   "description": "Syntax highlighting, snippets and run/test commands for the slate language (.sl and .slx)",
   "publisher": "slatelang",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "ISC",
   "repository": {
     "type": "git",
@@ -23,6 +23,19 @@
   ],
   "main": "./out/extension.js",
   "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Highlighting, snippets and editing work in Restricted Mode. Running a file or its tests runs the folder's code, so those commands wait until the folder is trusted, and a folder's own slate.path setting is ignored until then.",
+      "restrictedConfigurations": [
+        "slate.path"
+      ]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Highlighting and snippets work in a virtual workspace; running slate needs files on disk."
+    }
+  },
   "contributes": {
     "languages": [
       {
@@ -108,13 +121,14 @@
     "compile": "tsc -p .",
     "watch": "tsc -watch -p .",
     "build:grammar": "node scripts/build-grammar.mjs",
-    "test": "npm run build:grammar && npm run test:grammar && npm run test:indent && npm run test:leaks",
+    "test": "npm run build:grammar && npm run test:grammar && npm run test:indent && npm run test:leaks && npm run test:manifest",
     "test:indent": "node tests/indent.test.mjs",
     "test:grammar": "vscode-tmgrammar-test \"tests/grammar/*.test.sl\" \"tests/grammar/*.test.slx\"",
     "test:leaks": "node scripts/leak-check.mjs",
     "screenshot": "node scripts/screenshot.mjs",
     "vscode:prepublish": "npm run build:grammar && npm run compile",
-    "package": "vsce package"
+    "package": "vsce package",
+    "test:manifest": "node tests/manifest.test.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

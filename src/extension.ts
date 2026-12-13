@@ -43,6 +43,18 @@ async function runTests(uri: vscode.Uri | undefined): Promise<void> {
 }
 
 function run(args: string[], cwd: string): void {
+  // Running a program in a folder runs that folder's code, so Restricted Mode keeps the highlighting
+  // and refuses this until the folder is trusted.
+  if (!vscode.workspace.isTrusted) {
+    void vscode.window.showWarningMessage(
+      "Slate: this folder is in Restricted Mode, and running it would run its code. Trust the folder to run slate here.",
+      "Manage Workspace Trust",
+    ).then((choice) => {
+      if (choice) void vscode.commands.executeCommand("workbench.trust.manage")
+    })
+    return
+  }
+
   const exe = vscode.workspace.getConfiguration("slate").get<string>("path") || "slate"
   const line = [quote(exe), ...args].join(" ")
 
