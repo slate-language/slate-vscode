@@ -1,9 +1,9 @@
 {
-  "name": "slate-vscode",
+  "name": "slatelang",
   "displayName": "Slate",
   "description": "Syntax highlighting, snippets and run/test commands for the slate language (.sl and .slx)",
   "publisher": "slate-language",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "ISC",
   "repository": {
     "type": "git",
@@ -114,7 +114,7 @@
     "test:leaks": "node scripts/leak-check.mjs",
     "screenshot": "node scripts/screenshot.mjs",
     "vscode:prepublish": "npm run build:grammar && npm run compile",
-    "package": "vsce package --out slate-vscode-0.1.0.vsix"
+    "package": "vsce package"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
