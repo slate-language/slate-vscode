@@ -44,16 +44,17 @@ which highlights an element wherever the compiler would read one.
 
 ## Installing
 
-From the Marketplace: search **Slate** in VS Code's Extensions view (`slate-language.slatelang`), or
+From the Marketplace: search **Slate Language** in VS Code's Extensions view
+(`slatelang.slate-editor`), or
 
 ```
-code --install-extension slate-language.slatelang
+code --install-extension slatelang.slate-editor
 ```
 
 From a release's `.vsix`:
 
 ```
-code --install-extension slatelang-0.1.1.vsix
+code --install-extension slate-editor-0.1.1.vsix
 ```
 
 or, in VS Code, **Extensions** > **...** > **Install from VSIX...**.
@@ -63,7 +64,7 @@ From a clone:
 ```
 npm install
 npm run package
-code --install-extension slatelang-<version>.vsix --force
+code --install-extension slate-editor-<version>.vsix --force
 ```
 
 ## Developing
